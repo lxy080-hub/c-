@@ -1,0 +1,85 @@
+// =============================================================
+//  lianxiren.cpp -- 联系人管理（本人负责：添加联系人 / 显示联系人）
+//  以及单链表的基础操作（手写单链表，不使用 STL 链表容器）
+// =============================================================
+#include "tongxunlu.h"
+
+#include <iostream>
+#include <sstream>
+
+using namespace std;
+
+// 结点构造函数：指针与数值统一初始化
+LianXiRen::LianXiRen() : nianling(0), xiayige(nullptr) {}
+
+TongXunLu::TongXunLu() : tou(nullptr), wei(nullptr), shuliang(0) {}
+
+// 【优化1】单链表基础操作：初始化、释放、按姓名查找
+// 改动：手写结点构造、头尾指针初始化、遍历释放、按姓名遍历查找
+// 原因：核心数据必须用单链表，统一的基础操作可供全部功能复用
+void chushihuaBiao(TongXunLu& biao) {
+    biao.tou = nullptr;
+    biao.wei = nullptr;
+    biao.shuliang = 0;
+}
+
+// 释放链表中所有结点，防止内存泄漏
+void shifangBiao(TongXunLu& biao) {
+    LianXiRen* dangqian = biao.tou;
+    while (dangqian != nullptr) {
+        LianXiRen* xia = dangqian->xiayige;
+        delete dangqian;
+        dangqian = xia;
+    }
+    biao.tou = nullptr;
+    biao.wei = nullptr;
+    biao.shuliang = 0;
+}
+
+// 按姓名查找结点，找不到返回 nullptr
+LianXiRen* anzhaoXingming(TongXunLu& biao, const string& xingming) {
+    for (LianXiRen* p = biao.tou; p != nullptr; p = p->xiayige) {
+        if (p->xingming == xingming) {
+            return p;
+        }
+    }
+    return nullptr;
+}
+
+// ---------- 输入工具（初版） ----------
+bool duquZifuchuan(string& zhi) {
+    string hang;
+    if (!getline(cin, hang)) {
+        return false;
+    }
+    zhi = hang;
+    return true;
+}
+bool duquZhengshu(int& zhi) {
+    string hang;
+    if (!getline(cin, hang)) {
+        return false;
+    }
+    istringstream liu(hang);
+    int lin = 0;
+    if (!(liu >> lin)) {
+        return false;
+    }
+    zhi = lin;
+    return true;
+}
+
+// ---------- 本人模块：添加联系人 / 显示联系人（先在优化1占位） ----------
+void tianjiaLianxiren(TongXunLu& biao) {
+    (void)biao;
+    cout << "\n  [待实现] 添加联系人（将在优化2接入）。\n";
+}
+
+void xianshiTiao(const LianXiRen& lxr) {
+    (void)lxr;
+}
+
+void xianshiLianxiren(TongXunLu& biao) {
+    (void)biao;
+    cout << "\n  [待实现] 显示联系人（将在优化3接入）。\n";
+}
