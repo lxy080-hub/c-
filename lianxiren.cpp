@@ -69,12 +69,53 @@ bool duquZhengshu(int& zhi) {
     return true;
 }
 
-// ---------- 本人模块：添加联系人 / 显示联系人（先在优化1占位） ----------
+// ---------- 本人模块：添加联系人 ----------
+// 【优化2】实现添加联系人
+// 改动：依次录入姓名、性别、年龄、联系电话、家庭住址；姓名查重；人数上限 1000；尾插法挂到链表尾
+// 原因：题目要求添加联系人且最多记录 1000 人，尾插法能保证显示顺序与录入顺序一致
 void tianjiaLianxiren(TongXunLu& biao) {
-    (void)biao;
-    cout << "\n  [待实现] 添加联系人（将在优化2接入）。\n";
+    if (biao.shuliang >= ZUIDA_RENSHU) {
+        cout << "\n  通讯录已满（最多 " << ZUIDA_RENSHU << " 人），不能再添加。\n";
+        return;
+    }
+    string xingming, xingbie, dianhua, zhuzhi;
+    int nianling = 0;
+    cout << "\n  ---- 添加联系人 ----\n";
+    cout << "  姓名: ";
+    cin >> xingming;
+    while (anzhaoXingming(biao, xingming) != nullptr) {
+        cout << "  该姓名已存在，请换一个姓名。\n  姓名: ";
+        cin >> xingming;
+    }
+    cout << "  性别(男/女): ";
+    cin >> xingbie;
+    cout << "  年龄(1~150): ";
+    cin >> nianling;
+    cout << "  联系电话: ";
+    cin >> dianhua;
+    cin.ignore(10000, '\n');
+    cout << "  家庭住址: ";
+    getline(cin, zhuzhi);
+
+    LianXiRen* xin = new LianXiRen();
+    xin->xingming = xingming;
+    xin->xingbie = xingbie;
+    xin->nianling = nianling;
+    xin->dianhua = dianhua;
+    xin->zhuzhi = zhuzhi;
+    xin->xiayige = nullptr;
+    if (biao.tou == nullptr) {
+        biao.tou = xin;
+        biao.wei = xin;
+    } else {
+        biao.wei->xiayige = xin;
+        biao.wei = xin;
+    }
+    biao.shuliang++;
+    cout << "  添加成功，当前共 " << biao.shuliang << " 位联系人。\n";
 }
 
+// ---------- 本人模块：显示联系人（优化3 接入） ----------
 void xianshiTiao(const LianXiRen& lxr) {
     (void)lxr;
 }
