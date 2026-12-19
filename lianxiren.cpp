@@ -115,12 +115,63 @@ void tianjiaLianxiren(TongXunLu& biao) {
     cout << "  添加成功，当前共 " << biao.shuliang << " 位联系人。\n";
 }
 
-// ---------- 本人模块：显示联系人（优化3 接入） ----------
-void xianshiTiao(const LianXiRen& lxr) {
-    (void)lxr;
+// ---------- 本人模块：显示联系人 ----------
+// 【优化3】实现显示联系人
+// 改动：新增 xianshiKuan 计算显示宽度（中文按 2 列）、buchongKongge 右侧补空格；
+//       新增 xianshiTiao 输出单条联系人，xianshiLianxiren 输出空表提示、表头、全部联系人与总人数
+// 原因：setw 按字节算宽度，中文占两列会错位，自己按字符算宽度表格才能对齐
+int xianshiKuan(const string& s) {
+    int kuan = 0;
+    size_t i = 0;
+    while (i < s.size()) {
+        unsigned char c = static_cast<unsigned char>(s[i]);
+        if (c < 0x80) {          // ASCII 字符占 1 列
+            kuan += 1;
+            i += 1;
+        } else if ((c & 0xE0) == 0xC0) {   // 2 字节字符占 1 列
+            kuan += 1;
+            i += 2;
+        } else if ((c & 0xF0) == 0xE0) {   // 3 字节中文字符占 2 列
+            kuan += 2;
+            i += 3;
+        } else {                 // 4 字节字符按 2 列算
+            kuan += 2;
+            i += 4;
+        }
+    }
+    return kuan;
 }
-
+// 右侧补空格，让这一格显示宽度刚好等于 kuan
+string buchongKongge(const string& s, int kuan) {
+    int cha = kuan - xianshiKuan(s);
+    if (cha < 0) {
+        cha = 0;
+    }
+    return s + string(static_cast<size_t>(cha), ' ');
+}
+// 输出单条联系人
+void xianshiTiao(const LianXiRen& lxr) {
+    cout << "  " << buchongKongge(lxr.xingming, 14)
+         << buchongKongge(lxr.xingbie, 6)
+         << buchongKongge(to_string(lxr.nianling), 6)
+         << buchongKongge(lxr.dianhua, 16)
+         << lxr.zhuzhi << "\n";
+}
 void xianshiLianxiren(TongXunLu& biao) {
-    (void)biao;
-    cout << "\n  [待实现] 显示联系人（将在优化3接入）。\n";
+    if (biao.tou == nullptr || biao.shuliang == 0) {
+        cout << "\n  通讯录为空，暂无联系人信息。\n";
+        return;
+    }
+    cout << "\n  ---- 全部联系人 ----\n";
+    cout << "  " << buchongKongge("姓名", 14)
+         << buchongKongge("性别", 6)
+         << buchongKongge("年龄", 6)
+         << buchongKongge("联系电话", 16)
+         << "家庭住址\n";
+    cout << "  ------------------------------------------------\n";
+    for (LianXiRen* p = biao.tou; p != nullptr; p = p->xiayige) {
+        xianshiTiao(*p);
+    }
+    cout << "  ------------------------------------------------\n";
+    cout << "  共 " << biao.shuliang << " 位联系人。\n";
 }
