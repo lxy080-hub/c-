@@ -9,6 +9,7 @@
 using namespace std;
 
 // 【优化1】初版主循环：显示菜单，1~6 功能先接入占位实现，7 退出
+// 【优化4】主菜单输入改用 duquZhengshu，输入非法内容不打乱后续读取，输入结束（EOF）时正常退出
 int main() {
     TongXunLu biao;
     chushihuaBiao(biao);
