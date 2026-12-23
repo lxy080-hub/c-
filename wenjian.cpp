@@ -1,9 +1,9 @@
 // =============================================================
 //  wenjian.cpp -- 文件读写（全组共用）
-//  数据格式：每行一位联系人，字段用竖线 | 分隔
+//  数据格式：每行一位员工，字段用竖线 | 分隔
 //  姓名|性别|年龄|联系电话|家庭住址
 // =============================================================
-#include "tongxunlu.h"
+#include "yuangong.h"
 
 #include <fstream>
 #include <sstream>
@@ -26,12 +26,13 @@ static string quKongge(const string& s) {
     return s.substr(kai, mo - kai);
 }
 
-// 判断是否为合法联系电话：7~12 位纯数字（与添加联系人时的规则一致）
+// 判断是否合法联系电话：7~12 位纯数字（与添加员工时的规则一致）
 static bool hefaDianhua(const string& dianhua) {
     if (dianhua.size() < 7 || dianhua.size() > 12) {
         return false;
     }
-    for (char c : dianhua) {
+    for (size_t i = 0; i < dianhua.size(); ++i) {
+        char c = dianhua[i];
         if (c < '0' || c > '9') {
             return false;
         }
@@ -42,7 +43,7 @@ static bool hefaDianhua(const string& dianhua) {
 // 【优化5】文件加载：逐行解析“|”分隔的 5 个字段，校验后尾插到单链表
 // 改动：实现 jiazaiShuju，支持用户选择的文件名；非法行跳过，不破坏链表；姓名重复的行跳过
 // 原因：课程要求必须用文件操作完成数据加载与保存，竖线分隔可保留带空格的住址
-bool jiazaiShuju(TongXunLu& biao, const string& wenjianming) {
+bool jiazaiShuju(YuanGongBiao& biao, const string& wenjianming) {
     ifstream wenjian(wenjianming.c_str());
     if (!wenjian.is_open()) {
         return false;
@@ -82,17 +83,17 @@ bool jiazaiShuju(TongXunLu& biao, const string& wenjianming) {
         if (ziduan[0].empty() || ziduan[1].empty() || ziduan[4].empty()) continue;
         if (ziduan[1] != "男" && ziduan[1] != "女") continue;
         if (!hefaDianhua(ziduan[3])) continue;
-        if (anzhaoXingming(biao, ziduan[0]) != nullptr) continue;
+        if (anzhaoXingming(biao, ziduan[0]) != NULL) continue;
 
-        LianXiRen* xin = new LianXiRen();
+        YuanGong* xin = new YuanGong();
         xin->xingming = ziduan[0];
         xin->xingbie = ziduan[1];
         xin->nianling = nianling;
         xin->dianhua = ziduan[3];
         xin->zhuzhi = ziduan[4];
-        xin->xiayige = nullptr;
+        xin->xiayige = NULL;
 
-        if (biao.tou == nullptr) {
+        if (biao.tou == NULL) {
             biao.tou = xin;
             biao.wei = xin;
         } else {
@@ -106,14 +107,14 @@ bool jiazaiShuju(TongXunLu& biao, const string& wenjianming) {
     return true;
 }
 
-// 【优化5】文件保存：遍历单链表，把全部联系人写入文件
-bool baocunShuju(const TongXunLu& biao, const string& wenjianming) {
+// 【优化5】文件保存：遍历单链表，把全部员工写入文件
+bool baocunShuju(const YuanGongBiao& biao, const string& wenjianming) {
     ofstream wenjian(wenjianming.c_str());
     if (!wenjian.is_open()) {
         return false;
     }
 
-    for (LianXiRen* p = biao.tou; p != nullptr; p = p->xiayige) {
+    for (YuanGong* p = biao.tou; p != NULL; p = p->xiayige) {
         wenjian << p->xingming << '|'
                 << p->xingbie << '|'
                 << p->nianling << '|'

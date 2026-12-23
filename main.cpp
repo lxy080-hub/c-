@@ -8,7 +8,7 @@
 
 using namespace std;
 
-// 【优化4】主菜单输入改用 duquZhengshu，输入非法内容不打乱后续读取，输入结束（EOF）时正常退出
+// 】主菜单输入改用 duquZhengshu，输入非法内容不打乱后续读取，输入结束（EOF）时正常退出
 // 【优化5】启动时选择数据文件加载，退出时自动保存到同一文件
 int main() {
     TongXunLu biao;
