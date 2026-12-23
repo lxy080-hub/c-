@@ -2,7 +2,7 @@
 //  main.cpp -- 程序入口
 //  负责：初始化链表、按用户选择的文件加载数据、菜单主循环、退出时保存
 // =============================================================
-#include "tongxunlu.h"
+#include "yuangong.h"
 
 #include <iostream>
 
@@ -11,22 +11,22 @@ using namespace std;
 // 【优化4】主菜单输入改用 duquZhengshu，输入非法内容不打乱后续读取，输入结束（EOF）时正常退出
 // 【优化5】启动时选择数据文件加载，退出时自动保存到同一文件
 int main() {
-    TongXunLu biao;
+    YuanGongBiao biao;
     chushihuaBiao(biao);
 
     cout << "\n  员工信息管理系统\n";
-    cout << "  请输入要加载的数据文件名（直接回车使用 tongxunlu.txt）: ";
+    cout << "  请输入要加载的数据文件名（直接回车使用 yuangong.txt）: ";
 
     string shujuwenjian;
     if (!duquZifuchuan(shujuwenjian)) {
         return 0;
     }
     if (shujuwenjian.empty()) {
-        shujuwenjian = "tongxunlu.txt";
+        shujuwenjian = "yuangong.txt";
     }
 
     if (jiazaiShuju(biao, shujuwenjian)) {
-        cout << "  已从 " << shujuwenjian << " 载入 " << biao.shuliang << " 位联系人。\n";
+        cout << "  已从 " << shujuwenjian << " 载入 " << biao.shuliang << " 位员工。\n";
     } else {
         cout << "  未找到数据文件 " << shujuwenjian << "，已按空表启动。\n";
     }
