@@ -1,6 +1,6 @@
 // =============================================================
-//  qita.cpp -- ç»„å‘˜è´Ÿè´£çš„å…¶ä»–åŠŸèƒ½æ¨¡å—ï¼ˆå ä½ï¼‰
-//  3åˆ é™¤ 4æŸ¥æ‰¾ 5ä¿®æ”¹ 6æ¸…ç©º
+//  qita.cpp -- ×éÔ±¸ºÔğµÄÆäËû¹¦ÄÜÄ£¿é£¨Õ¼Î»£©
+//  3É¾³ı 4²éÕÒ 5ĞŞ¸Ä 6Çå¿Õ
 // =============================================================
 #include "yuangong.h"
 
@@ -9,10 +9,10 @@
 using namespace std;
 
 static void weishixian(const char* mingzi) {
-    cout << "\n  [å¾…å®ç°] " << mingzi << "ï¼ˆç”±å¯¹åº”ç»„å‘˜å®Œæˆï¼‰ã€‚\n";
+    cout << "\n  [´ıÊµÏÖ] " << mingzi << "£¨ÓÉ¶ÔÓ¦×éÔ±Íê³É£©¡£\n";
 }
 
-void shanchuYuangong(YuanGongBiao& biao)   { (void)biao; weishixian("åˆ é™¤å‘˜å·¥"); }
-void chazhaoYuangong(YuanGongBiao& biao)   { (void)biao; weishixian("æŸ¥æ‰¾å‘˜å·¥"); }
-void xiugaiYuangong(YuanGongBiao& biao)    { (void)biao; weishixian("ä¿®æ”¹å‘˜å·¥"); }
-void qingkongYuangong(YuanGongBiao& biao)  { (void)biao; weishixian("æ¸…ç©ºå‘˜å·¥"); }
+void shanchuYuangong(YuanGongBiao& biao)   { (void)biao; weishixian("É¾³ıÔ±¹¤"); }
+void chazhaoYuangong(YuanGongBiao& biao)   { (void)biao; weishixian("²éÕÒÔ±¹¤"); }
+void xiugaiYuangong(YuanGongBiao& biao)    { (void)biao; weishixian("ĞŞ¸ÄÔ±¹¤"); }
+void qingkongYuangong(YuanGongBiao& biao)  { (void)biao; weishixian("Çå¿ÕÔ±¹¤"); }

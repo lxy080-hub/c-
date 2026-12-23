@@ -1,6 +1,6 @@
 // =============================================================
-//  main.cpp -- 程序入口
-//  负责：初始化链表、按用户选择的文件加载数据、菜单主循环、退出时保存
+//  main.cpp -- �������
+//  ���𣺳�ʼ�����������û�ѡ����ļ��������ݡ��˵���ѭ�����˳�ʱ����
 // =============================================================
 #include "yuangong.h"
 
@@ -8,14 +8,14 @@
 
 using namespace std;
 
-// 【优化4】主菜单输入改用 duquZhengshu，输入非法内容不打乱后续读取，输入结束（EOF）时正常退出
-// 【优化5】启动时选择数据文件加载，退出时自动保存到同一文件
+// ���Ż�4�����˵�������� duquZhengshu������Ƿ����ݲ����Һ�����ȡ�����������EOF��ʱ�����˳�
+// ���Ż�5������ʱѡ�������ļ����أ��˳�ʱ�Զ����浽ͬһ�ļ�
 int main() {
     YuanGongBiao biao;
     chushihuaBiao(biao);
 
-    cout << "\n  员工信息管理系统\n";
-    cout << "  请输入要加载的数据文件名（直接回车使用 yuangong.txt）: ";
+    cout << "\n  Ա����Ϣ����ϵͳ\n";
+    cout << "  ������Ҫ���ص������ļ�����ֱ�ӻس�ʹ�� yuangong.txt��: ";
 
     string shujuwenjian;
     if (!duquZifuchuan(shujuwenjian)) {
@@ -26,15 +26,15 @@ int main() {
     }
 
     if (jiazaiShuju(biao, shujuwenjian)) {
-        cout << "  已从 " << shujuwenjian << " 载入 " << biao.shuliang << " 位员工。\n";
+        cout << "  �Ѵ� " << shujuwenjian << " ���� " << biao.shuliang << " λԱ����\n";
     } else {
-        cout << "  未找到数据文件 " << shujuwenjian << "，已按空表启动。\n";
+        cout << "  δ�ҵ������ļ� " << shujuwenjian << "���Ѱ��ձ�������\n";
     }
 
     bool jixu = true;
     while (jixu) {
         xianshiZhucaidan();
-        cout << "  请输入功能编号: ";
+        cout << "  �����빦�ܱ��: ";
 
         int xuanxiang = 0;
         if (!duquZhengshu(xuanxiang)) {
@@ -42,7 +42,7 @@ int main() {
                 cout << "\n";
                 break;
             }
-            cout << "  输入无效，请输入 1~7 之间的数字。\n";
+            cout << "  ������Ч�������� 1~7 ֮������֡�\n";
             continue;
         }
 
@@ -51,17 +51,17 @@ int main() {
         } else if (xuanxiang >= 1 && xuanxiang <= 6) {
             chuliXuanxiang(biao, xuanxiang, shujuwenjian);
         } else {
-            cout << "  没有这个编号，请输入 1~7 之间的数字。\n";
+            cout << "  û�������ţ������� 1~7 ֮������֡�\n";
         }
     }
 
-    // 【优化5】退出前统一保存，避免数据丢失
+    // ���Ż�5���˳�ǰͳһ���棬�������ݶ�ʧ
     if (baocunShuju(biao, shujuwenjian)) {
-        cout << "\n  数据已保存到 " << shujuwenjian << "。\n";
+        cout << "\n  �����ѱ��浽 " << shujuwenjian << "��\n";
     } else {
-        cout << "\n  警告：数据保存失败。\n";
+        cout << "\n  ���棺���ݱ���ʧ�ܡ�\n";
     }
-    cout << "\n  感谢使用，再见！\n";
+    cout << "\n  ��лʹ�ã��ټ���\n";
 
     shifangBiao(biao);
     return 0;

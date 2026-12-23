@@ -16,7 +16,7 @@ C++ 课程设计项目。
 ## 编译运行
 
 ```bash
-g++ -std=c++17 main.cpp yuangong.cpp ui.cpp wenjian.cpp qita.cpp -o yuangong
+g++ -std=c++98 main.cpp yuangong.cpp ui.cpp wenjian.cpp qita.cpp -o yuangong
 ./yuangong
 ```
 
@@ -28,6 +28,9 @@ make run
 ```
 
 启动时输入要加载的数据文件名，直接回车使用 `yuangong.txt`；退出时自动保存。
+
+> 源码与样例数据均为 GBK 编码，Windows 下 Dev-C++ 直接打开不乱码；如用 UTF-8 打开显示乱码请切换文件编码。
+> 代码按 C++98 语法编写，老版本 Dev-C++ 不用加编译参数也能编译。
 
 ## 功能清单
 

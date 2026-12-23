@@ -1,66 +1,68 @@
 // =============================================================
-//  yuangong.h -- å‘˜å·¥ä¿¡æ¯ç®¡ç†ç³»ç»Ÿå¤´æ–‡ä»¶
-//  æ ¸å¿ƒæ•°æ®ç»„ç»‡ï¼šå•é“¾è¡¨ï¼ˆæ‰‹å†™å®ç°ï¼Œä¸ä½¿ç”¨ STL é“¾è¡¨å®¹å™¨ï¼‰
-//  å‘½åçº¦å®šï¼šç»“æ„ä½“ã€å˜é‡ã€å‡½æ•°ç»Ÿä¸€ä½¿ç”¨æ‹¼éŸ³
-// ã€ä¼˜åŒ–7ã€‘æœ¯è¯­ä¸å‘½åç»Ÿä¸€ï¼šè”ç³»äººæ”¹ä¸ºå‘˜å·¥ï¼Œæ–‡ä»¶ã€ç»“æ„ä½“ä¸å‡½æ•°ç»Ÿä¸€ä¸º yuangong / YuanGong
+//  yuangong.h -- Ô±¹¤ĞÅÏ¢¹ÜÀíÏµÍ³Í·ÎÄ¼ş
+//  ºËĞÄÊı¾İ×éÖ¯£ºµ¥Á´±í£¨ÊÖĞ´ÊµÏÖ£¬²»Ê¹ÓÃ STL Á´±íÈİÆ÷£©
+//  ÃüÃûÔ¼¶¨£º½á¹¹Ìå¡¢±äÁ¿¡¢º¯ÊıÍ³Ò»Ê¹ÓÃÆ´Òô
+// ¡¾ÓÅ»¯7¡¿ÊõÓïÓëÃüÃûÍ³Ò»£ºÁªÏµÈË¸ÄÎªÔ±¹¤£¬ÎÄ¼ş¡¢½á¹¹ÌåÓëº¯ÊıÍ³Ò»Îª yuangong / YuanGong
 // =============================================================
 #ifndef YUANGONG_H
 #define YUANGONG_H
 
+#include <cstddef>
 #include <string>
 using std::string;
 
-const int ZUIDA_RENSHU = 1000;   // å‘˜å·¥è¡¨æœ€å¤šè®°å½• 1000 äºº
+const int ZUIDA_RENSHU = 1000;   // Ô±¹¤±í×î¶à¼ÇÂ¼ 1000 ÈË
 
-// ã€ä¼˜åŒ–1ã€‘å»ºç«‹å‘˜å·¥ç»“ç‚¹ä¸é“¾è¡¨å¤´å°¾ç»“æ„ï¼Œæ‰€æœ‰æ•°æ®éƒ½æŒ‚åœ¨å•é“¾è¡¨ä¸Š
-// æ”¹åŠ¨ï¼šå®šä¹‰ YuanGong ç»“ç‚¹ï¼ˆå§“å/æ€§åˆ«/å¹´é¾„/è”ç³»ç”µè¯/å®¶åº­ä½å€ï¼‰ä¸ YuanGongBiao å¤´å°¾æŒ‡é’ˆ
-// åŸå› ï¼šåç»­æ·»åŠ ã€æ˜¾ç¤ºã€åˆ é™¤ã€æŸ¥æ‰¾ã€ä¿®æ”¹éƒ½åŸºäºè¿™æ¡å•é“¾è¡¨ï¼Œå°¾æŒ‡é’ˆè®©å°¾æ’ä¸º O(1)
+// ¡¾ÓÅ»¯1¡¿½¨Á¢Ô±¹¤½áµãÓëÁ´±íÍ·Î²½á¹¹£¬ËùÓĞÊı¾İ¶¼¹ÒÔÚµ¥Á´±íÉÏ
+// ¸Ä¶¯£º¶¨Òå YuanGong ½áµã£¨ĞÕÃû/ĞÔ±ğ/ÄêÁä/ÁªÏµµç»°/¼ÒÍ¥×¡Ö·£©Óë YuanGongBiao Í·Î²Ö¸Õë
+// Ô­Òò£ººóĞøÌí¼Ó¡¢ÏÔÊ¾¡¢É¾³ı¡¢²éÕÒ¡¢ĞŞ¸Ä¶¼»ùÓÚÕâÌõµ¥Á´±í£¬Î²Ö¸ÕëÈÃÎ²²åÎª O(1)
 struct YuanGong {
-    string xingming;      // å§“å
-    string xingbie;       // æ€§åˆ«ï¼ˆç”·/å¥³ï¼‰
-    int nianling;         // å¹´é¾„ï¼ˆ1~150ï¼‰
-    string dianhua;       // è”ç³»ç”µè¯
-    string zhuzhi;        // å®¶åº­ä½å€
-    YuanGong* xiayige;   // æŒ‡å‘ä¸‹ä¸€ä¸ªç»“ç‚¹
+    string xingming;      // ĞÕÃû
+    string xingbie;       // ĞÔ±ğ£¨ÄĞ/Å®£©
+    int nianling;         // ÄêÁä£¨1~150£©
+    string dianhua;       // ÁªÏµµç»°
+    string zhuzhi;        // ¼ÒÍ¥×¡Ö·
+    YuanGong* xiayige;   // Ö¸ÏòÏÂÒ»¸ö½áµã
 
     YuanGong();
 };
 
-// é“¾è¡¨å¤´ï¼šè®°å½•å¤´æŒ‡é’ˆã€å°¾æŒ‡é’ˆä¸ç»“ç‚¹æ•°é‡
+// Á´±íÍ·£º¼ÇÂ¼Í·Ö¸Õë¡¢Î²Ö¸ÕëÓë½áµãÊıÁ¿
 struct YuanGongBiao {
-    YuanGong* tou;       // å¤´æŒ‡é’ˆ
-    YuanGong* wei;       // å°¾æŒ‡é’ˆ
-    int shuliang;         // å½“å‰å‘˜å·¥æ•°é‡
+    YuanGong* tou;       // Í·Ö¸Õë
+    YuanGong* wei;       // Î²Ö¸Õë
+    int shuliang;         // µ±Ç°Ô±¹¤ÊıÁ¿
 
     YuanGongBiao();
 };
 
-// ---------- å•é“¾è¡¨åŸºç¡€æ“ä½œ ----------
+// ---------- µ¥Á´±í»ù´¡²Ù×÷ ----------
 void chushihuaBiao(YuanGongBiao& biao);
 void shifangBiao(YuanGongBiao& biao);
 YuanGong* anzhaoXingming(YuanGongBiao& biao, const string& xingming);
 
-// ---------- æœ¬äººè´Ÿè´£çš„æ¨¡å—ï¼šæ·»åŠ å‘˜å·¥ / æ˜¾ç¤ºå‘˜å·¥ ----------
-void tianjiaYuangong(YuanGongBiao& biao);     // 1. æ·»åŠ å‘˜å·¥
-void xianshiYuangong(YuanGongBiao& biao);     // 2. æ˜¾ç¤ºå‘˜å·¥
-void xianshiTiao(const YuanGong& yg);     // æ˜¾ç¤ºå•æ¡å‘˜å·¥
+// ---------- ±¾ÈË¸ºÔğµÄÄ£¿é£ºÌí¼ÓÔ±¹¤ / ÏÔÊ¾Ô±¹¤ ----------
+void tianjiaYuangong(YuanGongBiao& biao);     // 1. Ìí¼ÓÔ±¹¤
+void xianshiYuangong(YuanGongBiao& biao);     // 2. ÏÔÊ¾Ô±¹¤
+void xianshiTiao(const YuanGong& yg);     // ÏÔÊ¾µ¥ÌõÔ±¹¤
 
-// ---------- è¾“å…¥å·¥å…· ----------
-bool duquZhengshu(int& zhi);                 // è¯»å–ä¸€ä¸ªæ•´æ•°ï¼Œå¤±è´¥è¿”å› false
-bool duquZifuchuan(string& zhi);             // è¯»å–ä¸€æ•´è¡Œå­—ç¬¦ä¸²ï¼ˆå»æ‰é¦–å°¾ç©ºæ ¼ï¼‰
+// ---------- ÊäÈë¹¤¾ß ----------
+bool duquZhengshu(int& zhi);                 // ¶ÁÈ¡Ò»¸öÕûÊı£¬Ê§°Ü·µ»Ø false
+bool duquZifuchuan(string& zhi);             // ¶ÁÈ¡Ò»ÕûĞĞ×Ö·û´®£¨È¥µôÊ×Î²¿Õ¸ñ£©
+string shuziZhuanZifuchuan(int zhi);         // ÕûÊı×ª×Ö·û´®£¨¼æÈİÀÏ±àÒëÆ÷£¬²»ÓÃ to_string£©
 
-// ---------- æ–‡ä»¶è¯»å†™ï¼ˆå…¨ç»„å…±ç”¨ï¼‰ ----------
+// ---------- ÎÄ¼ş¶ÁĞ´£¨È«×é¹²ÓÃ£© ----------
 bool jiazaiShuju(YuanGongBiao& biao, const string& wenjianming);
 bool baocunShuju(const YuanGongBiao& biao, const string& wenjianming);
 
-// ---------- èœå• ----------
+// ---------- ²Ëµ¥ ----------
 void xianshiZhucaidan();
 void chuliXuanxiang(YuanGongBiao& biao, int xuanxiang, const string& wenjianming);
 
-// ---------- ç»„å‘˜è´Ÿè´£çš„æ¨¡å—ï¼ˆå ä½ï¼Œåç»­ç”±å¯¹åº”ç»„å‘˜è¡¥é½ï¼‰ ----------
-void shanchuYuangong(YuanGongBiao& biao);      // 3. åˆ é™¤å‘˜å·¥ï¼ˆæŒ‰å§“åï¼‰
-void chazhaoYuangong(YuanGongBiao& biao);      // 4. æŸ¥æ‰¾å‘˜å·¥ï¼ˆæŒ‰å§“åï¼‰
-void xiugaiYuangong(YuanGongBiao& biao);       // 5. ä¿®æ”¹å‘˜å·¥ï¼ˆæŒ‰å§“åï¼‰
-void qingkongYuangong(YuanGongBiao& biao);     // 6. æ¸…ç©ºå‘˜å·¥
+// ---------- ×éÔ±¸ºÔğµÄÄ£¿é£¨Õ¼Î»£¬ºóĞøÓÉ¶ÔÓ¦×éÔ±²¹Æë£© ----------
+void shanchuYuangong(YuanGongBiao& biao);      // 3. É¾³ıÔ±¹¤£¨°´ĞÕÃû£©
+void chazhaoYuangong(YuanGongBiao& biao);      // 4. ²éÕÒÔ±¹¤£¨°´ĞÕÃû£©
+void xiugaiYuangong(YuanGongBiao& biao);       // 5. ĞŞ¸ÄÔ±¹¤£¨°´ĞÕÃû£©
+void qingkongYuangong(YuanGongBiao& biao);     // 6. Çå¿ÕÔ±¹¤
 
 #endif // YUANGONG_H

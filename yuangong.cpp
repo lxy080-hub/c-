@@ -1,6 +1,6 @@
 // =============================================================
-//  yuangong.cpp -- å‘˜å·¥ç®¡ç†ï¼ˆæœ¬äººè´Ÿè´£ï¼šæ·»åŠ å‘˜å·¥ / æ˜¾ç¤ºå‘˜å·¥ï¼‰
-//  ä»¥åŠå•é“¾è¡¨çš„åŸºç¡€æ“ä½œï¼ˆæ‰‹å†™å•é“¾è¡¨ï¼Œä¸ä½¿ç”¨ STL é“¾è¡¨å®¹å™¨ï¼‰
+//  yuangong.cpp -- Ô±¹¤¹ÜÀí£¨±¾ÈË¸ºÔğ£ºÌí¼ÓÔ±¹¤ / ÏÔÊ¾Ô±¹¤£©
+//  ÒÔ¼°µ¥Á´±íµÄ»ù´¡²Ù×÷£¨ÊÖĞ´µ¥Á´±í£¬²»Ê¹ÓÃ STL Á´±íÈİÆ÷£©
 // =============================================================
 #include "yuangong.h"
 
@@ -9,48 +9,48 @@
 
 using namespace std;
 
-// ç»“ç‚¹æ„é€ å‡½æ•°ï¼šæŒ‡é’ˆä¸æ•°å€¼ç»Ÿä¸€åˆå§‹åŒ–
-YuanGong::YuanGong() : nianling(0), xiayige(nullptr) {}
+// ½áµã¹¹Ôìº¯Êı£ºÖ¸ÕëÓëÊıÖµÍ³Ò»³õÊ¼»¯
+YuanGong::YuanGong() : nianling(0), xiayige(NULL) {}
 
-YuanGongBiao::YuanGongBiao() : tou(nullptr), wei(nullptr), shuliang(0) {}
+YuanGongBiao::YuanGongBiao() : tou(NULL), wei(NULL), shuliang(0) {}
 
-// ã€ä¼˜åŒ–1ã€‘å•é“¾è¡¨åŸºç¡€æ“ä½œï¼šåˆå§‹åŒ–ã€é‡Šæ”¾ã€æŒ‰å§“åæŸ¥æ‰¾
-// æ”¹åŠ¨ï¼šæ‰‹å†™ç»“ç‚¹æ„é€ ã€å¤´å°¾æŒ‡é’ˆåˆå§‹åŒ–ã€éå†é‡Šæ”¾ã€æŒ‰å§“åéå†æŸ¥æ‰¾
-// åŸå› ï¼šæ ¸å¿ƒæ•°æ®å¿…é¡»ç”¨å•é“¾è¡¨ï¼Œç»Ÿä¸€çš„åŸºç¡€æ“ä½œå¯ä¾›å…¨éƒ¨åŠŸèƒ½å¤ç”¨
+// ¡¾ÓÅ»¯1¡¿µ¥Á´±í»ù´¡²Ù×÷£º³õÊ¼»¯¡¢ÊÍ·Å¡¢°´ĞÕÃû²éÕÒ
+// ¸Ä¶¯£ºÊÖĞ´½áµã¹¹Ôì¡¢Í·Î²Ö¸Õë³õÊ¼»¯¡¢±éÀúÊÍ·Å¡¢°´ĞÕÃû±éÀú²éÕÒ
+// Ô­Òò£ººËĞÄÊı¾İ±ØĞëÓÃµ¥Á´±í£¬Í³Ò»µÄ»ù´¡²Ù×÷¿É¹©È«²¿¹¦ÄÜ¸´ÓÃ
 void chushihuaBiao(YuanGongBiao& biao) {
-    biao.tou = nullptr;
-    biao.wei = nullptr;
+    biao.tou = NULL;
+    biao.wei = NULL;
     biao.shuliang = 0;
 }
 
-// é‡Šæ”¾é“¾è¡¨ä¸­æ‰€æœ‰ç»“ç‚¹ï¼Œé˜²æ­¢å†…å­˜æ³„æ¼
+// ÊÍ·ÅÁ´±íÖĞËùÓĞ½áµã£¬·ÀÖ¹ÄÚ´æĞ¹Â©
 void shifangBiao(YuanGongBiao& biao) {
     YuanGong* dangqian = biao.tou;
-    while (dangqian != nullptr) {
+    while (dangqian != NULL) {
         YuanGong* xia = dangqian->xiayige;
         delete dangqian;
         dangqian = xia;
     }
-    biao.tou = nullptr;
-    biao.wei = nullptr;
+    biao.tou = NULL;
+    biao.wei = NULL;
     biao.shuliang = 0;
 }
 
-// æŒ‰å§“åæŸ¥æ‰¾ç»“ç‚¹ï¼Œæ‰¾ä¸åˆ°è¿”å› nullptr
+// °´ĞÕÃû²éÕÒ½áµã£¬ÕÒ²»µ½·µ»Ø NULL
 YuanGong* anzhaoXingming(YuanGongBiao& biao, const string& xingming) {
-    for (YuanGong* p = biao.tou; p != nullptr; p = p->xiayige) {
+    for (YuanGong* p = biao.tou; p != NULL; p = p->xiayige) {
         if (p->xingming == xingming) {
             return p;
         }
     }
-    return nullptr;
+    return NULL;
 }
 
-// ---------- è¾“å…¥å·¥å…· ----------
-// ã€ä¼˜åŒ–4ã€‘è¾“å…¥å¥å£®æ€§æ”¹é€ 
-// æ”¹åŠ¨ï¼šæ–°å¢ quShouweiKongge å»æ‰é¦–å°¾ç©ºæ ¼ï¼›duquZifuchuan ç”¨ getline æ•´è¡Œè¯»å–ï¼›
-//       duquZhengshu ç”¨ istringstream è§£ææ•´æ•°ï¼Œå¹¶æ‹’ç» "12abc" è¿™ç§å¸¦å¤šä½™å­—ç¬¦çš„è¾“å…¥
-// åŸå› ï¼šcin >> ä¼šæŠŠæ¢è¡Œç•™åœ¨ç¼“å†²åŒºï¼Œä½å€å«ç©ºæ ¼æ—¶ä¼šè¢«æˆªæ–­ï¼Œéœ€è¦ç»Ÿä¸€æŒ‰æ•´è¡Œè¯»å–
+// ---------- ÊäÈë¹¤¾ß ----------
+// ¡¾ÓÅ»¯4¡¿ÊäÈë½¡×³ĞÔ¸ÄÔì
+// ¸Ä¶¯£ºĞÂÔö quShouweiKongge È¥µôÊ×Î²¿Õ¸ñ£»duquZifuchuan ÓÃ getline ÕûĞĞ¶ÁÈ¡£»
+//       duquZhengshu ÓÃ istringstream ½âÎöÕûÊı£¬²¢¾Ü¾ø "12abc" ÕâÖÖ´ø¶àÓà×Ö·ûµÄÊäÈë
+// Ô­Òò£ºcin >> »á°Ñ»»ĞĞÁôÔÚ»º³åÇø£¬×¡Ö·º¬¿Õ¸ñÊ±»á±»½Ø¶Ï£¬ĞèÒªÍ³Ò»°´ÕûĞĞ¶ÁÈ¡
 static string quShouweiKongge(const string& s) {
     size_t kai = 0;
     while (kai < s.size() && (s[kai] == ' ' || s[kai] == '\t' || s[kai] == '\r')) {
@@ -61,6 +61,12 @@ static string quShouweiKongge(const string& s) {
         wei--;
     }
     return s.substr(kai, wei - kai);
+}
+// ¡¾ÓÅ»¯7²¹³ä¡¿ÀÏ±àÒëÆ÷Ã»ÓĞ to_string£¬¸ÄÓÃÁ÷×ª»»
+string shuziZhuanZifuchuan(int zhi) {
+    ostringstream liu;
+    liu << zhi;
+    return liu.str();
 }
 bool duquZifuchuan(string& zhi) {
     string hang;
@@ -82,98 +88,99 @@ bool duquZhengshu(int& zhi) {
     }
     char duoyu = 0;
     if (liu >> duoyu) {
-        return false;   // æ•°å­—åé¢è¿˜æœ‰å­—ç¬¦ï¼Œä¾‹å¦‚ 12abc åˆ¤ä¸ºæ— æ•ˆ
+        return false;   // Êı×ÖºóÃæ»¹ÓĞ×Ö·û£¬ÀıÈç 12abc ÅĞÎªÎŞĞ§
     }
     zhi = lin;
     return true;
 }
 
-// ---------- æœ¬äººæ¨¡å—ï¼šæ·»åŠ å‘˜å·¥ ----------
-// ã€ä¼˜åŒ–2ã€‘å®ç°æ·»åŠ å‘˜å·¥
-// æ”¹åŠ¨ï¼šä¾æ¬¡å½•å…¥å§“åã€æ€§åˆ«ã€å¹´é¾„ã€è”ç³»ç”µè¯ã€å®¶åº­ä½å€ï¼›å§“åæŸ¥é‡ï¼›äººæ•°ä¸Šé™ 1000ï¼›å°¾æ’æ³•æŒ‚åˆ°é“¾è¡¨å°¾
-// åŸå› ï¼šé¢˜ç›®è¦æ±‚æ·»åŠ å‘˜å·¥ä¸”æœ€å¤šè®°å½• 1000 äººï¼Œå°¾æ’æ³•èƒ½ä¿è¯æ˜¾ç¤ºé¡ºåºä¸å½•å…¥é¡ºåºä¸€è‡´
-// ã€ä¼˜åŒ–4ã€‘è¾“å…¥å…¨éƒ¨æ”¹ç”¨ duquZifuchuan / duquZhengshuï¼Œç©ºè¾“å…¥ä¸éæ³•æ•°å­—å¯é‡è¾“ï¼Œä½å€å¯å¸¦ç©ºæ ¼
+// ---------- ±¾ÈËÄ£¿é£ºÌí¼ÓÔ±¹¤ ----------
+// ¡¾ÓÅ»¯2¡¿ÊµÏÖÌí¼ÓÔ±¹¤
+// ¸Ä¶¯£ºÒÀ´ÎÂ¼ÈëĞÕÃû¡¢ĞÔ±ğ¡¢ÄêÁä¡¢ÁªÏµµç»°¡¢¼ÒÍ¥×¡Ö·£»ĞÕÃû²éÖØ£»ÈËÊıÉÏÏŞ 1000£»Î²²å·¨¹Òµ½Á´±íÎ²
+// Ô­Òò£ºÌâÄ¿ÒªÇóÌí¼ÓÔ±¹¤ÇÒ×î¶à¼ÇÂ¼ 1000 ÈË£¬Î²²å·¨ÄÜ±£Ö¤ÏÔÊ¾Ë³ĞòÓëÂ¼ÈëË³ĞòÒ»ÖÂ
+// ¡¾ÓÅ»¯4¡¿ÊäÈëÈ«²¿¸ÄÓÃ duquZifuchuan / duquZhengshu£¬¿ÕÊäÈëÓë·Ç·¨Êı×Ö¿ÉÖØÊä£¬×¡Ö·¿É´ø¿Õ¸ñ
 void tianjiaYuangong(YuanGongBiao& biao) {
     if (biao.shuliang >= ZUIDA_RENSHU) {
-        cout << "\n  å‘˜å·¥è¡¨å·²æ»¡ï¼ˆæœ€å¤š " << ZUIDA_RENSHU << " äººï¼‰ï¼Œä¸èƒ½å†æ·»åŠ ã€‚\n";
+        cout << "\n  Ô±¹¤±íÒÑÂú£¨×î¶à " << ZUIDA_RENSHU << " ÈË£©£¬²»ÄÜÔÙÌí¼Ó¡£\n";
         return;
     }
     string xingming;
-    cout << "\n  ---- æ·»åŠ å‘˜å·¥ ----\n";
+    cout << "\n  ---- Ìí¼ÓÔ±¹¤ ----\n";
     while (true) {
-        cout << "  å§“å: ";
+        cout << "  ĞÕÃû: ";
         if (!duquZifuchuan(xingming)) {
             cout << "\n";
             return;
         }
         if (xingming.empty()) {
-            cout << "  å§“åä¸èƒ½ä¸ºç©ºï¼Œè¯·é‡æ–°è¾“å…¥ã€‚\n";
+            cout << "  ĞÕÃû²»ÄÜÎª¿Õ£¬ÇëÖØĞÂÊäÈë¡£\n";
             continue;
         }
-        if (anzhaoXingming(biao, xingming) != nullptr) {
-            cout << "  è¯¥å§“åå·²å­˜åœ¨ï¼Œè¯·æ¢ä¸€ä¸ªå§“åã€‚\n";
+        if (anzhaoXingming(biao, xingming) != NULL) {
+            cout << "  ¸ÃĞÕÃûÒÑ´æÔÚ£¬Çë»»Ò»¸öĞÕÃû¡£\n";
             continue;
         }
         break;
     }
     string xingbie;
     while (true) {
-        cout << "  æ€§åˆ«(ç”·/å¥³): ";
+        cout << "  ĞÔ±ğ(ÄĞ/Å®): ";
         if (!duquZifuchuan(xingbie)) {
             cout << "\n";
             return;
         }
-        if (xingbie == "ç”·" || xingbie == "å¥³") {
+        if (xingbie == "ÄĞ" || xingbie == "Å®") {
             break;
         }
-        cout << "  æ€§åˆ«åªèƒ½å¡« ç”· æˆ– å¥³ï¼Œè¯·é‡æ–°è¾“å…¥ã€‚\n";
+        cout << "  ĞÔ±ğÖ»ÄÜÌî ÄĞ »ò Å®£¬ÇëÖØĞÂÊäÈë¡£\n";
     }
     int nianling = 0;
     while (true) {
-        cout << "  å¹´é¾„(1~150): ";
+        cout << "  ÄêÁä(1~150): ";
         if (!duquZhengshu(nianling)) {
             if (cin.eof()) {
                 cout << "\n";
                 return;
             }
-            cout << "  å¹´é¾„è¾“å…¥æ— æ•ˆï¼Œè¯·è¾“å…¥æ•°å­—ã€‚\n";
+            cout << "  ÄêÁäÊäÈëÎŞĞ§£¬ÇëÊäÈëÊı×Ö¡£\n";
             continue;
         }
         if (nianling < 1 || nianling > 150) {
-            cout << "  å¹´é¾„å¿…é¡»åœ¨ 1~150 ä¹‹é—´ï¼Œè¯·é‡æ–°è¾“å…¥ã€‚\n";
+            cout << "  ÄêÁä±ØĞëÔÚ 1~150 Ö®¼ä£¬ÇëÖØĞÂÊäÈë¡£\n";
             continue;
         }
         break;
     }
     string dianhua;
     while (true) {
-        cout << "  è”ç³»ç”µè¯: ";
+        cout << "  ÁªÏµµç»°: ";
         if (!duquZifuchuan(dianhua)) {
             cout << "\n";
             return;
         }
         bool shuzi = !dianhua.empty();
-        for (char c : dianhua) {
+        for (size_t i = 0; i < dianhua.size(); ++i) {
+            char c = dianhua[i];
             if (c < '0' || c > '9') {
                 shuzi = false;
                 break;
             }
         }
         if (!shuzi || dianhua.size() < 7 || dianhua.size() > 12) {
-            cout << "  è”ç³»ç”µè¯å¿…é¡»æ˜¯ 7~12 ä½æ•°å­—ï¼Œè¯·é‡æ–°è¾“å…¥ã€‚\n";
+            cout << "  ÁªÏµµç»°±ØĞëÊÇ 7~12 Î»Êı×Ö£¬ÇëÖØĞÂÊäÈë¡£\n";
             continue;
         }
         break;
     }
     string zhuzhi;
     while (true) {
-        cout << "  å®¶åº­ä½å€: ";
+        cout << "  ¼ÒÍ¥×¡Ö·: ";
         if (!duquZifuchuan(zhuzhi)) {
             cout << "\n";
             return;
         }
         if (zhuzhi.empty()) {
-            cout << "  å®¶åº­ä½å€ä¸èƒ½ä¸ºç©ºï¼Œè¯·é‡æ–°è¾“å…¥ã€‚\n";
+            cout << "  ¼ÒÍ¥×¡Ö·²»ÄÜÎª¿Õ£¬ÇëÖØĞÂÊäÈë¡£\n";
             continue;
         }
         break;
@@ -184,8 +191,8 @@ void tianjiaYuangong(YuanGongBiao& biao) {
     xin->nianling = nianling;
     xin->dianhua = dianhua;
     xin->zhuzhi = zhuzhi;
-    xin->xiayige = nullptr;
-    if (biao.tou == nullptr) {
+    xin->xiayige = NULL;
+    if (biao.tou == NULL) {
         biao.tou = xin;
         biao.wei = xin;
     } else {
@@ -193,35 +200,30 @@ void tianjiaYuangong(YuanGongBiao& biao) {
         biao.wei = xin;
     }
     biao.shuliang++;
-    cout << "  æ·»åŠ æˆåŠŸï¼Œå½“å‰å…± " << biao.shuliang << " ä½å‘˜å·¥ã€‚\n";
+    cout << "  Ìí¼Ó³É¹¦£¬µ±Ç°¹² " << biao.shuliang << " Î»Ô±¹¤¡£\n";
 }
-// ---------- æœ¬äººæ¨¡å—ï¼šæ˜¾ç¤ºå‘˜å·¥ ----------
-// ã€ä¼˜åŒ–3ã€‘å®ç°æ˜¾ç¤ºå‘˜å·¥
-// æ”¹åŠ¨ï¼šæ–°å¢ xianshiKuan è®¡ç®—æ˜¾ç¤ºå®½åº¦ï¼ˆä¸­æ–‡æŒ‰ 2 åˆ—ï¼‰ã€buchongKongge å³ä¾§è¡¥ç©ºæ ¼ï¼›
-//       æ–°å¢ xianshiTiao è¾“å‡ºå•æ¡å‘˜å·¥ï¼ŒxianshiYuangong è¾“å‡ºç©ºè¡¨æç¤ºã€è¡¨å¤´ã€å…¨éƒ¨å‘˜å·¥ä¸æ€»äººæ•°
-// åŸå› ï¼šsetw æŒ‰å­—èŠ‚ç®—å®½åº¦ï¼Œä¸­æ–‡å ä¸¤åˆ—ä¼šé”™ä½ï¼Œè‡ªå·±æŒ‰å­—ç¬¦ç®—å®½åº¦è¡¨æ ¼æ‰èƒ½å¯¹é½
+// ---------- ±¾ÈËÄ£¿é£ºÏÔÊ¾Ô±¹¤ ----------
+// ¡¾ÓÅ»¯3¡¿ÊµÏÖÏÔÊ¾Ô±¹¤
+// ¸Ä¶¯£ºĞÂÔö xianshiKuan ¼ÆËãÏÔÊ¾¿í¶È£¨ÖĞÎÄ°´ 2 ÁĞ£©¡¢buchongKongge ÓÒ²à²¹¿Õ¸ñ£»
+//       ĞÂÔö xianshiTiao Êä³öµ¥ÌõÔ±¹¤£¬xianshiYuangong Êä³ö¿Õ±íÌáÊ¾¡¢±íÍ·¡¢È«²¿Ô±¹¤Óë×ÜÈËÊı
+// Ô­Òò£ºsetw °´×Ö½ÚËã¿í¶È£¬ÖĞÎÄÕ¼Á½ÁĞ»á´íÎ»£¬×Ô¼º°´×Ö·ûËã¿í¶È±í¸ñ²ÅÄÜ¶ÔÆë
+// ¡¾ÓÅ»¯7²¹³ä¡¿Ô´Âë¸ÄÎª GBK ±àÂë£¬ÖĞÎÄ 2 ×Ö½Ú¡¢ÏÔÊ¾Õ¼ 2 ÁĞ
 int xianshiKuan(const string& s) {
     int kuan = 0;
     size_t i = 0;
     while (i < s.size()) {
         unsigned char c = static_cast<unsigned char>(s[i]);
-        if (c < 0x80) {          // ASCII å­—ç¬¦å  1 åˆ—
+        if (c < 0x80) {          // ASCII ×Ö·ûÕ¼ 1 ÁĞ
             kuan += 1;
             i += 1;
-        } else if ((c & 0xE0) == 0xC0) {   // 2 å­—èŠ‚å­—ç¬¦å  1 åˆ—
-            kuan += 1;
+        } else {                 // GBK ÖĞÎÄÕ¼ 2 ×Ö½Ú£¬ÏÔÊ¾Õ¼ 2 ÁĞ
+            kuan += 2;
             i += 2;
-        } else if ((c & 0xF0) == 0xE0) {   // 3 å­—èŠ‚ä¸­æ–‡å­—ç¬¦å  2 åˆ—
-            kuan += 2;
-            i += 3;
-        } else {                 // 4 å­—èŠ‚å­—ç¬¦æŒ‰ 2 åˆ—ç®—
-            kuan += 2;
-            i += 4;
         }
     }
     return kuan;
 }
-// å³ä¾§è¡¥ç©ºæ ¼ï¼Œè®©è¿™ä¸€æ ¼æ˜¾ç¤ºå®½åº¦åˆšå¥½ç­‰äº kuan
+// ÓÒ²à²¹¿Õ¸ñ£¬ÈÃÕâÒ»¸ñÏÔÊ¾¿í¶È¸ÕºÃµÈÓÚ kuan
 string buchongKongge(const string& s, int kuan) {
     int cha = kuan - xianshiKuan(s);
     if (cha < 0) {
@@ -229,29 +231,29 @@ string buchongKongge(const string& s, int kuan) {
     }
     return s + string(static_cast<size_t>(cha), ' ');
 }
-// è¾“å‡ºå•æ¡å‘˜å·¥
+// Êä³öµ¥ÌõÔ±¹¤
 void xianshiTiao(const YuanGong& yg) {
     cout << "  " << buchongKongge(yg.xingming, 14)
          << buchongKongge(yg.xingbie, 6)
-         << buchongKongge(to_string(yg.nianling), 6)
+         << buchongKongge(shuziZhuanZifuchuan(yg.nianling), 6)
          << buchongKongge(yg.dianhua, 16)
          << yg.zhuzhi << "\n";
 }
 void xianshiYuangong(YuanGongBiao& biao) {
-    if (biao.tou == nullptr || biao.shuliang == 0) {
-        cout << "\n  å‘˜å·¥è¡¨ä¸ºç©ºï¼Œæš‚æ— å‘˜å·¥ä¿¡æ¯ã€‚\n";
+    if (biao.tou == NULL || biao.shuliang == 0) {
+        cout << "\n  Ô±¹¤±íÎª¿Õ£¬ÔİÎŞÔ±¹¤ĞÅÏ¢¡£\n";
         return;
     }
-    cout << "\n  ---- å…¨éƒ¨å‘˜å·¥ ----\n";
-    cout << "  " << buchongKongge("å§“å", 14)
-         << buchongKongge("æ€§åˆ«", 6)
-         << buchongKongge("å¹´é¾„", 6)
-         << buchongKongge("è”ç³»ç”µè¯", 16)
-         << "å®¶åº­ä½å€\n";
+    cout << "\n  ---- È«²¿Ô±¹¤ ----\n";
+    cout << "  " << buchongKongge("ĞÕÃû", 14)
+         << buchongKongge("ĞÔ±ğ", 6)
+         << buchongKongge("ÄêÁä", 6)
+         << buchongKongge("ÁªÏµµç»°", 16)
+         << "¼ÒÍ¥×¡Ö·\n";
     cout << "  ------------------------------------------------\n";
-    for (YuanGong* p = biao.tou; p != nullptr; p = p->xiayige) {
+    for (YuanGong* p = biao.tou; p != NULL; p = p->xiayige) {
         xianshiTiao(*p);
     }
     cout << "  ------------------------------------------------\n";
-    cout << "  å…± " << biao.shuliang << " ä½å‘˜å·¥ã€‚\n";
+    cout << "  ¹² " << biao.shuliang << " Î»Ô±¹¤¡£\n";
 }

@@ -1,7 +1,7 @@
 // =============================================================
-//  wenjian.cpp -- æ–‡ä»¶è¯»å†™ï¼ˆå…¨ç»„å…±ç”¨ï¼‰
-//  æ•°æ®æ ¼å¼ï¼šæ¯è¡Œä¸€ä½å‘˜å·¥ï¼Œå­—æ®µç”¨ç«–çº¿ | åˆ†éš”
-//  å§“å|æ€§åˆ«|å¹´é¾„|è”ç³»ç”µè¯|å®¶åº­ä½å€
+//  wenjian.cpp -- ÎÄ¼ş¶ÁĞ´£¨È«×é¹²ÓÃ£©
+//  Êı¾İ¸ñÊ½£ºÃ¿ĞĞÒ»Î»Ô±¹¤£¬×Ö¶ÎÓÃÊúÏß | ·Ö¸ô
+//  ĞÕÃû|ĞÔ±ğ|ÄêÁä|ÁªÏµµç»°|¼ÒÍ¥×¡Ö·
 // =============================================================
 #include "yuangong.h"
 
@@ -10,7 +10,7 @@
 
 using namespace std;
 
-// å»æ‰ä¸€è¡Œé¦–å°¾çš„ç©ºæ ¼ã€åˆ¶è¡¨ç¬¦ä¸å›è½¦
+// È¥µôÒ»ĞĞÊ×Î²µÄ¿Õ¸ñ¡¢ÖÆ±í·ûÓë»Ø³µ
 static string quKongge(const string& s) {
     size_t kai = 0;
     while (kai < s.size() &&
@@ -26,12 +26,13 @@ static string quKongge(const string& s) {
     return s.substr(kai, mo - kai);
 }
 
-// åˆ¤æ–­æ˜¯å¦ä¸ºåˆæ³•è”ç³»ç”µè¯ï¼š7~12 ä½çº¯æ•°å­—ï¼ˆä¸æ·»åŠ å‘˜å·¥æ—¶çš„è§„åˆ™ä¸€è‡´ï¼‰
+// ÅĞ¶ÏÊÇ·ñÎªºÏ·¨ÁªÏµµç»°£º7~12 Î»´¿Êı×Ö£¨ÓëÌí¼ÓÔ±¹¤Ê±µÄ¹æÔòÒ»ÖÂ£©
 static bool hefaDianhua(const string& dianhua) {
     if (dianhua.size() < 7 || dianhua.size() > 12) {
         return false;
     }
-    for (char c : dianhua) {
+    for (size_t i = 0; i < dianhua.size(); ++i) {
+        char c = dianhua[i];
         if (c < '0' || c > '9') {
             return false;
         }
@@ -39,9 +40,9 @@ static bool hefaDianhua(const string& dianhua) {
     return true;
 }
 
-// ã€ä¼˜åŒ–5ã€‘æ–‡ä»¶åŠ è½½ï¼šé€è¡Œè§£æâ€œ|â€åˆ†éš”çš„ 5 ä¸ªå­—æ®µï¼Œæ ¡éªŒåå°¾æ’åˆ°å•é“¾è¡¨
-// æ”¹åŠ¨ï¼šå®ç° jiazaiShujuï¼Œæ”¯æŒç”¨æˆ·é€‰æ‹©çš„æ–‡ä»¶åï¼›éæ³•è¡Œè·³è¿‡ï¼Œä¸ç ´åé“¾è¡¨ï¼›å§“åé‡å¤çš„è¡Œè·³è¿‡
-// åŸå› ï¼šè¯¾ç¨‹è¦æ±‚å¿…é¡»ç”¨æ–‡ä»¶æ“ä½œå®Œæˆæ•°æ®åŠ è½½ä¸ä¿å­˜ï¼Œç«–çº¿åˆ†éš”å¯ä¿ç•™å¸¦ç©ºæ ¼çš„ä½å€
+// ¡¾ÓÅ»¯5¡¿ÎÄ¼ş¼ÓÔØ£ºÖğĞĞ½âÎö¡°|¡±·Ö¸ôµÄ 5 ¸ö×Ö¶Î£¬Ğ£ÑéºóÎ²²åµ½µ¥Á´±í
+// ¸Ä¶¯£ºÊµÏÖ jiazaiShuju£¬Ö§³ÖÓÃ»§Ñ¡ÔñµÄÎÄ¼şÃû£»·Ç·¨ĞĞÌø¹ı£¬²»ÆÆ»µÁ´±í£»ĞÕÃûÖØ¸´µÄĞĞÌø¹ı
+// Ô­Òò£º¿Î³ÌÒªÇó±ØĞëÓÃÎÄ¼ş²Ù×÷Íê³ÉÊı¾İ¼ÓÔØÓë±£´æ£¬ÊúÏß·Ö¸ô¿É±£Áô´ø¿Õ¸ñµÄ×¡Ö·
 bool jiazaiShuju(YuanGongBiao& biao, const string& wenjianming) {
     ifstream wenjian(wenjianming.c_str());
     if (!wenjian.is_open()) {
@@ -80,9 +81,9 @@ bool jiazaiShuju(YuanGongBiao& biao, const string& wenjianming) {
         if (!(liu >> nianling) || (liu >> shengyu)) continue;
         if (nianling < 1 || nianling > 150) continue;
         if (ziduan[0].empty() || ziduan[1].empty() || ziduan[4].empty()) continue;
-        if (ziduan[1] != "ç”·" && ziduan[1] != "å¥³") continue;
+        if (ziduan[1] != "ÄĞ" && ziduan[1] != "Å®") continue;
         if (!hefaDianhua(ziduan[3])) continue;
-        if (anzhaoXingming(biao, ziduan[0]) != nullptr) continue;
+        if (anzhaoXingming(biao, ziduan[0]) != NULL) continue;
 
         YuanGong* xin = new YuanGong();
         xin->xingming = ziduan[0];
@@ -90,9 +91,9 @@ bool jiazaiShuju(YuanGongBiao& biao, const string& wenjianming) {
         xin->nianling = nianling;
         xin->dianhua = ziduan[3];
         xin->zhuzhi = ziduan[4];
-        xin->xiayige = nullptr;
+        xin->xiayige = NULL;
 
-        if (biao.tou == nullptr) {
+        if (biao.tou == NULL) {
             biao.tou = xin;
             biao.wei = xin;
         } else {
@@ -106,14 +107,14 @@ bool jiazaiShuju(YuanGongBiao& biao, const string& wenjianming) {
     return true;
 }
 
-// ã€ä¼˜åŒ–5ã€‘æ–‡ä»¶ä¿å­˜ï¼šéå†å•é“¾è¡¨ï¼ŒæŠŠå…¨éƒ¨å‘˜å·¥å†™å…¥æ–‡ä»¶
+// ¡¾ÓÅ»¯5¡¿ÎÄ¼ş±£´æ£º±éÀúµ¥Á´±í£¬°ÑÈ«²¿Ô±¹¤Ğ´ÈëÎÄ¼ş
 bool baocunShuju(const YuanGongBiao& biao, const string& wenjianming) {
     ofstream wenjian(wenjianming.c_str());
     if (!wenjian.is_open()) {
         return false;
     }
 
-    for (YuanGong* p = biao.tou; p != nullptr; p = p->xiayige) {
+    for (YuanGong* p = biao.tou; p != NULL; p = p->xiayige) {
         wenjian << p->xingming << '|'
                 << p->xingbie << '|'
                 << p->nianling << '|'
