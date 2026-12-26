@@ -1,34 +1,28 @@
-//  chazhaoYuangong.cpp -- ²éÕÒÔ±¹¤¼°ÆäĞÅÏ¢
-//  ÒÀÀµ yuangong.h ÖĞµÄµ¥Á´±í½á¹¹ YuanGongBiao
-//       ÒÔ¼°»ù´¡²Ù×÷ anzhaoXingming£¨°´ĞÕÃû·µ»Ø½áµãÖ¸Õë£©
-//  Ë¼Â·£º¶¨Î»µ½½áµãºó´òÓ¡ÆäĞÔ±ğ¡¢ÄêÁä¡¢µç»°¡¢×¡Ö·µÈÈ«²¿ĞÅÏ¢
-// ============================================================
-
-#include "yuangong.h"
+//æŸ¥æ‰¾å‘˜å·¥ä¿¡æ¯
 
 #include <iostream>
 
-// °´ĞÕÃû²éÕÒÔ±¹¤²¢´òÓ¡ÆäÈ«²¿ĞÅÏ¢
-// ²ÎÊı£ºbiao     -- Ô±¹¤±í
-//       xingming -- ´ı²éÕÒÔ±¹¤µÄĞÕÃû
-// ·µ»Ø£ºÕÒµ½²¢´òÓ¡·µ»Ø true£¬Î´ÕÒµ½·µ»Ø false
+// æŒ‰å§“åæŸ¥æ‰¾å‘˜å·¥å¹¶æ‰“å°å…¶å…¨éƒ¨ä¿¡æ¯
+// å‚æ•°ï¼šbiao     -- å‘˜å·¥è¡¨
+//       xingming -- å¾…æŸ¥æ‰¾å‘˜å·¥çš„å§“å
+// è¿”å›ï¼šæ‰¾åˆ°å¹¶æ‰“å°è¿”å› trueï¼Œæœªæ‰¾åˆ°è¿”å› false
 bool chazhaoYuangong(YuanGongBiao& biao, const string& xingming) {
     YuanGong* zhaodao = anzhaoXingming(biao, xingming);
     if (zhaodao == nullptr) {
-        std::cout << "Î´ÕÒµ½ĞÕÃûÎª " << xingming << " µÄÔ±¹¤¡£\n";
+        std::cout << "æœªæ‰¾åˆ°å§“åä¸º " << xingming << " çš„å‘˜å·¥ã€‚\n";
         return false;
     }
 
-    std::cout << "ĞÕÃû£º" << zhaodao->xingming << '\n'
-              << "ĞÔ±ğ£º" << zhaodao->xingbie << '\n'
-              << "ÄêÁä£º" << zhaodao->nianling << '\n'
-              << "µç»°£º" << zhaodao->dianhua << '\n'
-              << "×¡Ö·£º" << zhaodao->zhuzhi << '\n';
+    std::cout << "å§“åï¼š" << zhaodao->xingming << '\n'
+              << "æ€§åˆ«ï¼š" << zhaodao->xingbie << '\n'
+              << "å¹´é¾„ï¼š" << zhaodao->nianling << '\n'
+              << "ç”µè¯ï¼š" << zhaodao->dianhua << '\n'
+              << "ä½å€ï¼š" << zhaodao->zhuzhi << '\n';
     return true;
 }
 
 void chazhaoYuangongCaidan(YuanGongBiao& biao) {
-    std::cout << "ÇëÊäÈëÒª²éÕÒµÄÔ±¹¤ĞÕÃû£º";
+    std::cout << "è¯·è¾“å…¥è¦æŸ¥æ‰¾çš„å‘˜å·¥å§“åï¼š";
     string xingming;
     std::getline(std::cin, xingming);
 
