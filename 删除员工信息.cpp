@@ -1,20 +1,12 @@
-//  shanchuYuangong.cpp -- É¾³ıÔ±¹¤¼°ÆäĞÅÏ¢
-//  ÒÀÀµ yuangong.h ÖĞµÄµ¥Á´±í½á¹¹ YuanGongBiao
-//  Ë¼Â·£º°´ĞÕÃû±éÀú¶¨Î»½áµã£¬ÕªÁ´ºóÊÍ·ÅÄÚ´æ£¬
-//        ²¢Í¬²½Î¬»¤Í·Ö¸Õë tou¡¢Î²Ö¸Õë wei ºÍÔ±¹¤ÊıÁ¿ shuliang
-// ============================================================
-
 #include "yuangong.h"
 
 #include <iostream>
 
-// °´ĞÕÃûÉ¾³ıÔ±¹¤
-// ²ÎÊı£ºbiao     -- Ô±¹¤±í
-//       xingming -- ´ıÉ¾³ıÔ±¹¤µÄĞÕÃû
-// ·µ»Ø£ºÉ¾³ı³É¹¦·µ»Ø true£¬±íÖĞÃ»ÓĞ¸ÃĞÕÃû·µ»Ø false
+
+// è¿”å›ï¼šåˆ é™¤æˆåŠŸè¿”å› trueï¼Œè¡¨ä¸­æ²¡æœ‰è¯¥å§“åè¿”å› false
 bool shanchuYuangong(YuanGongBiao& biao, const string& xingming) {
-    YuanGong* qianqu = nullptr;     // ´ıÉ¾³ı½áµãµÄÇ°Çı½áµã
-    YuanGong* dangqian = biao.tou;  // ´Ó±íÍ·¿ªÊ¼±éÀú
+    YuanGong* qianqu = nullptr;
+    YuanGong* dangqian = biao.tou;  // ä»è¡¨å¤´å¼€å§‹éå†
 
     while (dangqian != nullptr && dangqian->xingming != xingming) {
         qianqu = dangqian;
@@ -22,37 +14,36 @@ bool shanchuYuangong(YuanGongBiao& biao, const string& xingming) {
     }
 
     if (dangqian == nullptr) {
-        return false;  // ±éÀúµ½±íÎ²ÈÔÎ´ÕÒµ½£¬Ô±¹¤²»´æÔÚ
+        return false;  // å¦‚æœéå†ä¹‹åæœªæ‰¾åˆ°ï¼Œåˆ™å‘˜å·¥ä¸å­˜åœ¨
     }
 
-    // ÕªÁ´£ºÉ¾³ıÍ·½áµãÓëÉ¾³ıÆÕÍ¨½áµãµÄ´¦Àí·½Ê½²»Í¬
     if (qianqu == nullptr) {
         biao.tou = dangqian->xiaiyige;
     } else {
         qianqu->xiaiyige = dangqian->xiaiyige;
     }
 
-    // ÈôÉ¾³ıµÄÊÇÎ²½áµã£¬Î²Ö¸ÕëĞèÒª»ØÍËµ½ËüµÄÇ°Çı
+    // è‹¥åˆ é™¤çš„æ˜¯å°¾ç»“ç‚¹ï¼Œå°¾æŒ‡é’ˆéœ€è¦å›é€€åˆ°å®ƒçš„å‰é©±
     if (dangqian == biao.wei) {
         biao.wei = qianqu;
     }
 
-    delete dangqian;  // ÊÍ·Å¸ÃÔ±¹¤µÄÈ«²¿ĞÅÏ¢
+    delete dangqian;  // é‡Šæ”¾è¯¥å‘˜å·¥çš„å…¨éƒ¨ä¿¡æ¯
     --biao.shuliang;
     return true;
 }
 
-// ²Ëµ¥Èë¿Ú£º´Ó¼üÅÌ¶ÁÈ¡ĞÕÃû£¬µ÷ÓÃ shanchuYuangong ²¢Êä³ö´¦Àí½á¹û
+// èœå•å…¥å£ï¼šä»é”®ç›˜è¯»å–å§“åï¼Œè°ƒç”¨ shanchuYuangong å¹¶è¾“å‡ºå¤„ç†ç»“æœ
 void shanchuYuangongCaidan(YuanGongBiao& biao) {
-    std::cout << "ÇëÊäÈëÒªÉ¾³ıµÄÔ±¹¤ĞÕÃû£º";
+    std::cout << "è¯·è¾“å…¥è¦åˆ é™¤çš„å‘˜å·¥å§“åï¼š";
     string xingming;
     std::getline(std::cin, xingming);
 
     if (shanchuYuangong(biao, xingming)) {
-        std::cout << "É¾³ı³É¹¦£¬Ô±¹¤ " << xingming
-                  << " µÄĞÅÏ¢ÒÑÒÆ³ı£¬µ±Ç°¹² " << biao.shuliang << " ÈË¡£\n";
+        std::cout << "åˆ é™¤æˆåŠŸï¼Œå‘˜å·¥ " << xingming
+                  << " çš„ä¿¡æ¯å·²ç§»é™¤ï¼Œå½“å‰å…± " << biao.shuliang << " äººã€‚\n";
     } else {
-        std::cout << "É¾³ıÊ§°Ü£¬Î´ÕÒµ½ĞÕÃûÎª " << xingming << " µÄÔ±¹¤¡£\n";
+        std::cout << "åˆ é™¤å¤±è´¥ï¼Œæœªæ‰¾åˆ°å§“åä¸º " << xingming << " çš„å‘˜å·¥ã€‚\n";
     }
 }
 
