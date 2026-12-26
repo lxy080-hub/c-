@@ -1,7 +1,7 @@
 //查找员工信息
-
+#include "yuangong.h"
 #include <iostream>
-
+using namespace std;
 // 按姓名查找员工并打印其全部信息
 // 参数：biao     -- 员工表
 //       xingming -- 待查找员工的姓名
@@ -9,11 +9,11 @@
 bool chazhaoYuangong(YuanGongBiao& biao, const string& xingming) {
     YuanGong* zhaodao = anzhaoXingming(biao, xingming);
     if (zhaodao == nullptr) {
-        std::cout << "未找到姓名为 " << xingming << " 的员工。\n";
+        cout << "未找到姓名为 " << xingming << " 的员工。\n";
         return false;
     }
 
-    std::cout << "姓名：" << zhaodao->xingming << '\n'
+    cout << "姓名：" << zhaodao->xingming << '\n'
               << "性别：" << zhaodao->xingbie << '\n'
               << "年龄：" << zhaodao->nianling << '\n'
               << "电话：" << zhaodao->dianhua << '\n'
@@ -22,9 +22,9 @@ bool chazhaoYuangong(YuanGongBiao& biao, const string& xingming) {
 }
 
 void chazhaoYuangongCaidan(YuanGongBiao& biao) {
-    std::cout << "请输入要查找的员工姓名：";
+    cout << "请输入要查找的员工姓名：";
     string xingming;
-    std::getline(std::cin, xingming);
+    getline(cin, xingming);
 
     chazhaoYuangong(biao, xingming);
 }
